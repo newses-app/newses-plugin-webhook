@@ -39,7 +39,7 @@ Newses JSON:
 ```json
 {
   "event": "published.changed",
-  "feedUrl": "https://reader.example.com/public/feeds/abc",
+  "feedUrl": "https://reader.<your-domain>/public/feeds/abc",
   "entries": [
     {
       "id": 4211,
