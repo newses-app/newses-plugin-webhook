@@ -16,11 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # The pnpm version is package.json's packageManager.
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Check the tag is the package's version
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
-      - run: npm ci
-      - run: npm publish --access public --provenance
+      - run: pnpm install --frozen-lockfile
+      # A tag's checkout is a detached HEAD, which pnpm's git checks refuse.
+      - run: pnpm publish --access public --provenance --no-git-checks

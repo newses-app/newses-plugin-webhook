@@ -25,15 +25,16 @@
   "engines": {
     "node": ">=24"
   },
+  "packageManager": "pnpm@11.11.0",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "check": "npm run lint && npm run typecheck && prettier --check . && npm test",
-    "prepublishOnly": "npm run check",
-    "prepack": "npm run build"
+    "check": "eslint . && tsc && prettier --check . && vitest run",
+    "prepublishOnly": "pnpm check",
+    "prepack": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
     "@newses/plugin-api": "^0.1.0",

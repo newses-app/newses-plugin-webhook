@@ -112,7 +112,7 @@ Starting a CodeBuild build (`StartBuild`) or a pipeline (`StartPipelineExecution
 
 ## Development
 
-Node 24 and npm: `npm install`, then `npm run check` (lint, typecheck, format check, tests) and `npm run build`. Tests run the hooks as the server does with `@newses/plugin-api/testing`. Releases are version tags (`v1.2.3`), published to npm with provenance by the Publish workflow; the plugin's `version` in `src/index.ts` and `package.json` must match.
+Node 24 and [pnpm](https://pnpm.io/installation), which runs the version in `package.json`: `pnpm install`, then `pnpm check` (lint, typecheck, format check, tests) and `pnpm build`. Tests run the hooks as the server does with `@newses/plugin-api/testing`. Releases are version tags (`v1.2.3`), published to npm with provenance by the Publish workflow; the plugin's `version` in `src/index.ts` and `package.json` must match.
 
 ## Licence
 
