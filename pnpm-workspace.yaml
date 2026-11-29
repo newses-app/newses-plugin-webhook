@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@newses/plugin-api@0.1.4'

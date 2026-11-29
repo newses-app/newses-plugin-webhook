@@ -1,8 +1,9 @@
 import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { PublishedChangedEvent } from '@newses/plugin-api';
-import { fixtureEntry, runHook, runTest } from '@newses/plugin-api/testing';
+import { createTestContext, fixtureEntry, runHook, runTest } from '@newses/plugin-api/testing';
 import { describe, expect, it } from 'vitest';
+import type { z } from 'zod';
 import plugin, { DEBOUNCE_SECONDS, userSettings } from './index.js';
 
 const HOOK = 'https://hooks.example/build/abc123';
@@ -118,6 +119,14 @@ describe('webhook plugin', () => {
     await expect(called({}, 302)).rejects.toThrow('redirects are not followed');
     await expect(
       runHook(plugin, 'published.changed', event, {
+        userSettings: { url: HOOK },
+        hosts: ['hooks.example'],
+        language: 'de',
+        fetch: () => Promise.resolve(new Response(null, { status: 301 })),
+      }),
+    ).rejects.toThrow('HTTP 301: Weiterleitungen werden nicht verfolgt');
+    await expect(
+      runHook(plugin, 'published.changed', event, {
         userSettings: { url: 'https://elsewhere.example/' },
         hosts: ['hooks.example'],
         fetch: () => Promise.resolve(new Response(null, { status: 204 })),
@@ -138,6 +147,14 @@ describe('webhook plugin', () => {
       });
     expect((await test(204)).value).toEqual({ ok: true, message: 'HTTP 204 No Content' });
     expect((await test(401)).value).toEqual({ ok: false, message: 'HTTP 401' });
+    const unset = createTestContext<Record<string, never>, z.output<typeof userSettings>>({
+      language: 'it',
+      messages: plugin.messages,
+    });
+    expect(await plugin.hooks.test?.run(unset)).toEqual({
+      ok: false,
+      message: 'Nessun webhook configurato',
+    });
     expect(JSON.parse(bodies[0] ?? '')).toMatchObject({
       event: 'test',
       feedUrl: null,
@@ -160,5 +177,30 @@ describe('settings', () => {
     expect(parse({ template: '{"a": {{entries}}, "b": {{ sentAt }}}' })).toBe(true);
     expect(parse({ template: '{"a": {{content}}}' })).toBe(false);
     expect(parse({ format: 'slack' })).toBe(false);
+  });
+
+  it('say what is wrong with message keys the plugin translates', () => {
+    const issues = (settings: Record<string, unknown>) =>
+      userSettings.safeParse({ url: HOOK, ...settings }).error?.issues ?? [];
+    const english = plugin.messages?.['en'] ?? {};
+    for (const settings of [
+      { headerName: 'Bad Header', headerValue: 'v' },
+      { headerName: 'Content-Type', headerValue: 'v' },
+      { headerValue: 'v' },
+      { template: '{{content}}' },
+    ])
+      for (const issue of issues(settings)) expect(english).toHaveProperty([issue.message]);
+    expect(issues({ template: '{{content}}' })[0]).toMatchObject({
+      message: 'text.placeholders',
+      params: { placeholders: expect.stringContaining('{{feedUrl}}') as string },
+    });
+  });
+});
+
+describe('messages', () => {
+  it('has every message in every language', () => {
+    const english = Object.keys(plugin.messages?.['en'] ?? {}).sort();
+    for (const [language, messages] of Object.entries(plugin.messages ?? {}))
+      expect(Object.keys(messages).sort(), language).toEqual(english);
   });
 });

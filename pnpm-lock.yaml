@@ -12,8 +12,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0)
       '@newses/plugin-api':
-        specifier: ^0.1.0
-        version: 0.1.0(zod@4.6.7)
+        specifier: ^0.1.4
+        version: 0.1.4(zod@4.6.7)
       '@types/node':
         specifier: ^24.19.1
         version: 24.19.2
@@ -144,8 +144,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
 
-  '@newses/plugin-api@0.1.0':
-    resolution: {integrity: sha512-ekwG0FvM7FRHvxBTk2wMHUL+Qd2qrIJ1qFAk8Fc2qoPqFozV7XE54LBQNX9mwLspgEamdI3U+XBqQJqGUSrP+Q==}
+  '@newses/plugin-api@0.1.4':
+    resolution: {integrity: sha512-wvADuOiiq9K0wTGqob8DsmZkT9nc0ljnNY2pYl8zJ+EmZKKfkEuU5HAQ77m2YPnNqdu7QunR+rPwjkRg3GkyKQ==}
     engines: {node: '>=24'}
     peerDependencies:
       zod: ^4.6.7
@@ -982,7 +982,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@newses/plugin-api@0.1.0(zod@4.6.7)':
+  '@newses/plugin-api@0.1.4(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
