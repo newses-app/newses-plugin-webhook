@@ -45,14 +45,14 @@ export const userSettings = z
     headerValue: secret().optional(),
     template: multiline()
       .refine((template) => unknownPlaceholders(template).length === 0, {
-        message: 'text.placeholders',
+        error: 'text.placeholders',
         params: { placeholders: PLACEHOLDERS },
       })
       .optional(),
     signingKey: secret().optional(),
   })
   .refine((settings) => !settings.headerValue || settings.headerName, {
-    message: 'text.headerValueNeedsName',
+    error: 'text.headerValueNeedsName',
     path: ['headerName'],
   });
 
