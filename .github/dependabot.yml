@@ -1,10 +1,28 @@
+# Version updates target the default branch, dev. Security updates always do.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
+    labels: [dependencies]
+    groups:
+      npm:
+        patterns: ['*']
+    ignore:
+      # Types match the oldest Node the plugin supports (engines, CI): Node 24.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
+    labels: [dependencies]
+    groups:
+      actions:
+        patterns: ['*']
