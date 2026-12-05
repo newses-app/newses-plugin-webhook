@@ -10,8 +10,10 @@ updates:
       semver-major-days: 7
     labels: [dependencies]
     groups:
+      # Majors arrive as a pull request each, so one that breaks the check holds up only itself.
       npm:
         patterns: ['*']
+        update-types: [minor, patch]
     ignore:
       # Types match the oldest Node the plugin supports (engines, CI): Node 24.
       - dependency-name: '@types/node'
