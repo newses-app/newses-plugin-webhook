@@ -82,7 +82,7 @@ const failureOf = (response: Response, message: PluginContext['message']) =>
 export default definePlugin({
   id: 'webhook',
   // Keep in step with package.json; a test checks they match.
-  version: '0.2.0',
+  version: '0.2.1',
   apiVersion: '^0.1.4',
   scopes: ['user'],
   hosts: ['api.github.com', 'api.netlify.com', 'api.cloudflare.com'],
